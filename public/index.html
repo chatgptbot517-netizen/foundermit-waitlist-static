@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FounderMitr.in — Apna Co-Founder Dhundho</title>
+    <meta name="description" content="FounderMitr.in — India ka pehla co-founder matching platform. Students aur professionals ke liye. AI-powered matching, Founder DNA, aur bahut kuch.">
+    
+    <!-- Meta tags for Social Preview -->
+    <meta property="og:title" content="FounderMitr.in — Apna Co-Founder Dhundho">
+    <meta property="og:description" content="India ka pehla co-founder matching platform for students and professionals.">
+    <meta property="og:site_name" content="FounderMitr.in">
+    <meta property="og:image" content="/assets/og-image.png">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+
+    <!-- Mesh Gradient Background -->
+    <div class="mesh-container">
+        <div class="mesh-blob blob-1"></div>
+        <div class="mesh-blob blob-2"></div>
+        <div class="mesh-blob blob-3"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav id="navbar">
+        <div class="container nav-container">
+            <div class="logo" style="display: flex; flex-direction: column; align-items: flex-start; justify-content: center;">
+                <div><span class="logo-bold">FounderMitr</span><span class="logo-accent">.in</span></div>
+                <span style="font-size: 10px; color: #888; margin-top: -2px; font-weight: 500;">Your Startup's Best Friend</span>
+            </div>
+            <a href="#waitlist-section" class="btn btn-primary nav-btn">I'm a Founder</a>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section id="hero">
+            <div class="container hero-container">
+                <div class="chip reveal">🚀 FounderMitr.in — Coming Soon</div>
+                <div class="ip-badge reveal">
+                    <span class="ip-icon">🛡️</span>
+                    <span class="ip-text">Verified Intellectual Property of Lokesh Sharma</span>
+                </div>
+                <h1 class="reveal">Apna <span class="gradient-text">Co-Founder</span> Dhundho.<br>Kuch Legendary Banao.</h1>
+                <p class="subtext reveal">India ka pehla co-founder matching platform — students ho ya professional, FounderMitr tumhara best startup partner dhundhne mein madad karta hai.</p>
+            </div>
+        </section>
+
+        <!-- Waitlist Form Section -->
+        <section id="waitlist-section">
+            <div class="container">
+                <div id="waitlist-card" class="reveal">
+                    <div id="form-container">
+                        <form id="waitlist-form">
+                            <div class="form-group">
+                                <label for="name">Full Name</label>
+                                <input type="text" id="name" name="name" placeholder="Lokesh Raj" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address</label>
+                                <input type="email" id="email" name="email" placeholder="lokesh@build.com" required>
+                            </div>
+                            
+                            <label>I am a...</label>
+                            <div class="role-selector">
+                                <input type="radio" id="role-student" name="userType" value="Student Founder" checked>
+                                <label for="role-student" class="role-card">
+                                    <span class="icon">🎓</span>
+                                    <span class="label">Student Founder</span>
+                                </label>
+
+                                <input type="radio" id="role-pro" name="userType" value="Pro Founder">
+                                <label for="role-pro" class="role-card">
+                                    <span class="icon">💼</span>
+                                    <span class="label">Pro Founder</span>
+                                </label>
+
+                                <input type="radio" id="role-explorer" name="userType" value="Explorer">
+                                <label for="role-explorer" class="role-card">
+                                    <span class="icon">🔍</span>
+                                    <span class="label">Explorer</span>
+                                </label>
+                            </div>
+
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="organization">College/Company Name</label>
+                                    <input type="text" id="organization" name="organization" placeholder="IIT Delhi / Google" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="city">City</label>
+                                    <input type="text" id="city" name="city" placeholder="Bengaluru" required>
+                                </div>
+                            </div>
+
+                            <div class="form-group">
+                                <div class="label-row">
+                                    <label for="pitch">What are you building?</label>
+                                    <span id="char-count">0/140</span>
+                                </div>
+                                <textarea id="pitch" name="pitch" maxlength="140" placeholder="I'm building a platform to help founders find their perfect match..." required></textarea>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="source">How did you hear about us?</label>
+                                <select id="source" name="source" required>
+                                    <option value="" disabled selected>Select an option</option>
+                                    <option value="Instagram">Instagram</option>
+                                    <option value="Twitter">Twitter</option>
+                                    <option value="LinkedIn">LinkedIn</option>
+                                    <option value="WhatsApp">WhatsApp</option>
+                                    <option value="Friend told me">Friend told me</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+
+                            <button type="submit" id="submit-btn" class="btn btn-primary btn-full">
+                                <span class="btn-text">Join the Waitlist 🚀</span>
+                                <div class="spinner"></div>
+                            </button>
+                        </form>
+                    </div>
+
+                    <!-- Success State (Hidden by default) -->
+                    <div id="success-container" class="hidden">
+                        <div class="success-icon">✅</div>
+                        <h2>You're on the list! 🎉</h2>
+                        <div class="position-badge">
+                            You are <span id="waitlist-position">#--</span> on the waitlist
+                        </div>
+                        <p>We'll email you the moment FounderMitr.in goes live.</p>
+                    </div>
+                </div>
+
+                <!-- Live Counter -->
+                <div class="stats-grid reveal">
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="0" id="stat-founders">0</div>
+                        <div class="stat-label">Founders Waiting</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="0" id="stat-cities">0</div>
+                        <div class="stat-label">Cities Represented</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number" data-target="0" id="stat-ideas">0</div>
+                        <div class="stat-label">Ideas Ready to Build</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Feature Previews -->
+        <section id="features">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>What are we building?</h2>
+                    <p>A sneak peek at what's coming</p>
+                </div>
+                <div class="features-grid reveal">
+                    <div class="feature-card locked">
+                        <div class="card-chip">Coming Soon</div>
+                        <div class="feature-icon">🧬</div>
+                        <h3>Founder DNA Test</h3>
+                        <p>Discover your founder personality</p>
+                    </div>
+                    <div class="feature-card locked">
+                        <div class="card-chip">Coming Soon</div>
+                        <div class="feature-icon">🤖</div>
+                        <h3>AI Match Engine</h3>
+                        <p>Get matched beyond just skills</p>
+                    </div>
+                    <div class="feature-card locked">
+                        <div class="card-chip">Coming Soon</div>
+                        <div class="feature-icon">💡</div>
+                        <h3>Idea Validation Room</h3>
+                        <p>Post your idea, get real feedback</p>
+                    </div>
+                    <div class="feature-card locked">
+                        <div class="card-chip">Coming Soon</div>
+                        <div class="feature-icon">⚔️</div>
+                        <h3>Build Wars</h3>
+                        <p>48hr challenges with other founders</p>
+                    </div>
+                    <div class="feature-card locked">
+                        <div class="card-chip">Coming Soon</div>
+                        <div class="feature-icon">🏫</div>
+                        <h3>College Chapters</h3>
+                        <p>Your college's founder community</p>
+                    </div>
+                    <div class="feature-card locked">
+                        <div class="card-chip">Coming Soon</div>
+                        <div class="feature-icon">🔐</div>
+                        <h3>Idea Vault</h3>
+                        <p>Keep your ideas safe and timestamped</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Who is this for -->
+        <section id="audience">
+            <div class="container">
+                <div class="section-header reveal">
+                    <h2>FounderMitr.in is for you if...</h2>
+                </div>
+                <div class="audience-grid reveal">
+                    <div class="audience-card">
+                        <div class="card-header">
+                            <h3>🎓 You're a Student</h3>
+                        </div>
+                        <ul>
+                            <li>You have a project or idea and want to find someone to build it with</li>
+                            <li>You're looking for hackathon teammates</li>
+                            <li>You want to turn your college project into a real startup</li>
+                        </ul>
+                        <div class="badge">STUDENT</div>
+                    </div>
+                    <div class="audience-card">
+                        <div class="card-header">
+                            <h3>💼 You're a Professional</h3>
+                        </div>
+                        <ul>
+                            <li>You have industry experience and want to start something of your own</li>
+                            <li>You're looking for a technical or business co-founder</li>
+                            <li>You're serious about building a fundable company</li>
+                        </ul>
+                        <div class="badge">PROFESSIONAL</div>
+                    </div>
+                    <div class="audience-card">
+                        <div class="card-header">
+                            <h3>🔍 You're Curious</h3>
+                        </div>
+                        <ul>
+                            <li>You want to explore the startup world</li>
+                            <li>You're not ready to build yet but want to learn and connect</li>
+                            <li>You want to be part of India's next wave of builders</li>
+                        </ul>
+                        <div class="badge">CURIOUS</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Founder's Note -->
+        <section id="founders-note">
+            <div class="container">
+                <div class="quote-card reveal">
+                    <p>"Building a startup alone is hard. Finding the right co-founder is harder. We're fixing that — for every Indian founder, from every city, every college, every background. FounderMitr.in is being built by founders, for founders. See you on the other side."</p>
+                    <div class="quote-author">
+                        <span class="author-name">— Lokesh Sharma</span>
+                        <span class="author-title">Founder, FounderMitr.in | Class 11 Student</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <div class="logo" style="display: flex; flex-direction: column; align-items: flex-start; justify-content: center;">
+                        <div><span class="logo-bold">FounderMitr</span><span class="logo-accent">.in</span></div>
+                        <span style="font-size: 10px; color: #888; margin-top: -2px; font-weight: 500;">Your Startup's Best Friend</span>
+                    </div>
+                    <p>Har Founder Ka Best Mitr 🤝</p>
+                </div>
+                <div class="footer-links">
+                    <a href="javascript:void(0)" onclick="openModal('privacy-modal')">Privacy Policy</a>
+                    <a href="javascript:void(0)" onclick="openModal('terms-modal')">Terms of Service</a>
+                </div>
+                <div class="social-links">
+                    <a href="#" class="social-icon">IG</a>
+                    <a href="#" class="social-icon">TW</a>
+                    <a href="#" class="social-icon">LI</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 FounderMitr.in — Built by <strong>Lokesh Sharma</strong> (Class 11th Student) ❤️ for Indian Founders</p>
+                <p>Have questions? <a href="mailto:hello@foundermit.in">hello@foundermit.in</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Legal Modals -->
+    <div id="privacy-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('privacy-modal')">&times;</span>
+            <h2>Privacy Policy</h2>
+            <div class="modal-body">
+                <p>Last Updated: May 2025</p>
+                <p>At FounderMitr.in, we take your privacy seriously. This policy outlines how we handle your data.</p>
+                <h3>1. Data Collection</h3>
+                <p>We only collect information you voluntarily provide: Name, Email, Role, Organization, City, and your Startup Pitch.</p>
+                <h3>2. Data Usage</h3>
+                <p>Your data is used exclusively to manage the FounderMitr.in waitlist and to send you updates regarding our launch. We do not sell or share your personal data with third parties.</p>
+                <h3>3. Security</h3>
+                <p>We implement industry-standard security measures to protect your information from unauthorized access.</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="terms-modal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('terms-modal')">&times;</span>
+            <h2>Terms of Service & IP Protection</h2>
+            <div class="modal-body">
+                <p>Last Updated: May 2025</p>
+                <div class="ip-warning">
+                    <strong>⚠️ Intellectual Property Notice:</strong>
+                    <p>The concept, design, AI matching logic, and branding of <strong>FounderMitr.in</strong> are the exclusive intellectual property of <strong>Lokesh Sharma</strong>. Any unauthorized reproduction, imitation, or "cloning" of this platform's unique features or business model is strictly prohibited and will be subject to legal action.</p>
+                </div>
+                <h3>1. Waitlist Participation</h3>
+                <p>Joining the waitlist does not guarantee early access or any specific position. Positions may be adjusted based on the referral system.</p>
+                <h3>2. Ownership</h3>
+                <p>All content, including but not limited to text, graphics, logos, and software, is the property of Lokesh Sharma and is protected by international copyright laws.</p>
+                <h3>3. Limitation of Liability</h3>
+                <p>FounderMitr.in is currently in a pre-launch phase. We are not liable for any technical issues or data loss during this period.</p>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
