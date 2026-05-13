@@ -19,7 +19,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <!-- CSS -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="css/style.css">
     
     <!-- Libraries -->
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
@@ -65,10 +65,19 @@
             <div class="container">
                 <div id="waitlist-card" class="reveal">
                     <div id="form-container">
-                        <form id="waitlist-form">
+                        <form 
+                          name="waitlist"
+                          method="POST"
+                          data-netlify="true"
+                          netlify-honeypot="bot-field"
+                          id="waitlistForm">
+                            <input type="hidden" name="form-name" value="waitlist">
+                            <p style="display:none">
+                              <input name="bot-field">
+                            </p>
                             <div class="form-group">
                                 <label for="name">Full Name</label>
-                                <input type="text" id="name" name="name" placeholder="Lokesh Raj" required>
+                                <input type="text" id="name" name="fullName" placeholder="Lokesh Raj" required>
                             </div>
                             <div class="form-group">
                                 <label for="email">Email Address</label>
@@ -99,7 +108,7 @@
                             <div class="form-row">
                                 <div class="form-group">
                                     <label for="organization">College/Company Name</label>
-                                    <input type="text" id="organization" name="organization" placeholder="IIT Delhi / Google" required>
+                                    <input type="text" id="organization" name="collegeName" placeholder="IIT Delhi / Google" required>
                                 </div>
                                 <div class="form-group">
                                     <label for="city">City</label>
@@ -112,12 +121,12 @@
                                     <label for="pitch">What are you building?</label>
                                     <span id="char-count">0/140</span>
                                 </div>
-                                <textarea id="pitch" name="pitch" maxlength="140" placeholder="I'm building a platform to help founders find their perfect match..." required></textarea>
+                                <textarea id="pitch" name="whatBuilding" maxlength="140" placeholder="I'm building a platform to help founders find their perfect match..." required></textarea>
                             </div>
 
                             <div class="form-group">
                                 <label for="source">How did you hear about us?</label>
-                                <select id="source" name="source" required>
+                                <select id="source" name="hearAboutUs" required>
                                     <option value="" disabled selected>Select an option</option>
                                     <option value="Instagram">Instagram</option>
                                     <option value="Twitter">Twitter</option>
@@ -133,17 +142,50 @@
                                 <div class="spinner"></div>
                             </button>
                         </form>
+
+                        <div 
+                          id="successMsg" 
+                          style="display:none"
+                          class="success-card">
+                          
+                          <div class="success-icon">🎉</div>
+                          
+                          <h2>You're on the list!</h2>
+                          
+                          <p>FounderMitr.in launch hone par 
+                          hum tumhe sabse pehle email karenge.
+                          Tab tak ke liye —</p>
+                          
+                          <p class="success-sub">
+                          Apne founder friends ko bhi bulao! 
+                          Niche link share karo 👇</p>
+                          
+                          <div class="share-buttons">
+                          
+                            <a href="https://wa.me/?text=Bhai%20check%20karo%20FounderMitr.in%20-%20India%20ka%20pehla%20co-founder%20matching%20platform%20launch%20hone%20wala%20hai!%20Waitlist%20join%20karo%20abhi%20👇%20YOUR_NETLIFY_URL"
+                            target="_blank"
+                            class="share-btn whatsapp">
+                            📱 WhatsApp pe Share karo
+                            </a>
+                            
+                            <a href="https://twitter.com/intent/tweet?text=Excited%20to%20join%20the%20waitlist%20for%20FounderMitr.in%20-%20India%20ka%20pehla%20co-founder%20matching%20platform!%20%F0%9F%9A%80%20Join%20karo%20abhi%20👇%20YOUR_NETLIFY_URL"
+                            target="_blank"
+                            class="share-btn twitter">
+                            🐦 Twitter pe Share karo
+                            </a>
+                            
+                            <button 
+                            onclick="copyLink()"
+                            class="share-btn copy">
+                            🔗 Link Copy karo
+                            </button>
+                            
+                          </div>
+                          
+                        </div>
                     </div>
 
-                    <!-- Success State (Hidden by default) -->
-                    <div id="success-container" class="hidden">
-                        <div class="success-icon">✅</div>
-                        <h2>You're on the list! 🎉</h2>
-                        <div class="position-badge">
-                            You are <span id="waitlist-position">#--</span> on the waitlist
-                        </div>
-                        <p>We'll email you the moment FounderMitr.in goes live.</p>
-                    </div>
+
                 </div>
 
                 <!-- Live Counter -->
@@ -336,6 +378,6 @@
         </div>
     </div>
 
-    <script src="script.js"></script>
+    <script src="js/main.js"></script>
 </body>
 </html>
